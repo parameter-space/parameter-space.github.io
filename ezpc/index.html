@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Do a bird classifier’s explanations match the photo? | Tae Joo Lee</title>
   <meta name="description" content="A study of whether EZPC’s explanations describe the bird in the photo or only its species.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tae Joo Lee">
+  <meta property="og:title" content="Do a bird classifier’s explanations match the photo?">
+  <meta property="og:description" content="A study of whether EZPC’s explanations describe the bird in the photo or only its species.">
+  <meta property="og:url" content="https://parameter-space.github.io/ezpc/">
+  <meta property="og:image" content="https://parameter-space.github.io/assets/card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tae Joo Lee. I work on making reasoning models answer faster.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://parameter-space.github.io/ezpc/">
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +38,7 @@
   <article class="prose">
     <p>EZPC is a model that names a bird’s species and then lists the ten phrases that counted most toward its answer. One of the birds we looked at first was a Painted Bunting. Its throat was labeled red, but the phrase that counted most was “a whitish throat.” Another one in the list was “a web browser.” The model still got the species right.</p>
     <p>That made us ask whether the phrases describe the bird in the photo or only the species. We kept the ten phrases from each test photo and checked them against three sets of labels: the photo itself, other photos of the same species, and random photos.</p>
-    <p>The match rates were 24.3%, 23.2% and 12.7%. The first two are only 1.1 points apart, so the explanations seem to follow the species more than the individual bird.</p>
+    <p>We used a strict rule. “A whitish throat” counts as a match only if the throat is labeled white. The match rates were 24.3%, 23.2% and 12.7%. The first two are only 1.1 points apart, and a looser rule narrowed that to 0.5 points. The explanations seem to follow the species more than the individual bird.</p>
     <p>These are not accuracy scores. Labels can be missing or worded differently, and we could only check the 60 bird-related phrases that the labels cover. We also tested a single EZPC setup, with CLIP RN50 on CUB-200-2011.</p>
     <h2>What I worked on</h2>
     <p>The three of us planned the study and wrote the report together. I ran five of the nine experiments. One is the comparison above. The others tested whether a phrase scores higher or ranks higher when the bird really has that trait, what happens when the body part is covered, and whether the same color on another body part confuses the score.</p>

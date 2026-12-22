@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stitching a panorama with NumPy | Tae Joo Lee</title>
   <meta name="description" content="A panorama stitcher written in NumPy, and what went wrong on the way.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tae Joo Lee">
+  <meta property="og:title" content="Stitching a panorama with NumPy">
+  <meta property="og:description" content="A panorama stitcher written in NumPy, and what went wrong on the way.">
+  <meta property="og:url" content="https://parameter-space.github.io/panorama/">
+  <meta property="og:image" content="https://parameter-space.github.io/assets/card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tae Joo Lee. I work on making reasoning models answer faster.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://parameter-space.github.io/panorama/">
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +36,7 @@
   </div>
   <div class="stage"><div class="demo" data-demo="panorama"></div></div>
   <article class="prose">
-    <p>The program finds corners in each photo, matches them between neighbors, drops wrong matches with RANSAC, and estimates how one photo maps onto the next. Then it warps everything onto one canvas and evens out the colors. I wrote these steps in NumPy. OpenCV only reads and saves the images.</p>
+    <p>The program joins ten sample photos. It finds corners in each one, matches them between neighbors, drops wrong matches with RANSAC, and estimates how one photo maps onto the next. Then it warps everything onto one canvas and evens out the colors. I wrote these steps in NumPy. OpenCV only reads and saves the images.</p>
     <p>At first each photo was placed relative to the one before it. Small errors added up, the photos near the ends fanned out, and the canvas grew until the program ran out of memory. The first attempt above shows how that looked.</p>
     <p>I switched to using the middle photo as the reference and working outward in both directions. When a photo still stretched too much, I blended in an affine transform, which keeps parallel lines parallel. That keeps the size under control but loses some of the fine perspective, and you can still see a few seams.</p>
   </article>

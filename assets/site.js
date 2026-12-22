@@ -127,7 +127,7 @@
           <li><span>Match other photos of the species</span><b>23.2%</b><span style="--v:77.3%;--c:var(--accent)"></span></li>
           <li><span>Match random photos</span><b>12.7%</b><span style="--v:42.3%;--c:#9b9d9e"></span></li>
         </ul>
-        <p class="note">Bird-related reasons over the whole test set. Bars run from 0 to 30%.</p>`;
+        <p class="note">Bird-related reasons over the whole test set, judged by a strict rule. Bars run from 0 to 30%.</p>`;
       whenSeen(el, () => el.classList.add('in'));
     },
 
@@ -177,10 +177,9 @@
     /* TurtleBot3: replay the recorded drive over our real map with a simulated LiDAR. */
     robot(el) {
       el.innerHTML = `
-        <div class="bar"><div class="pick" role="group" aria-label="LiDAR mount"><button type="button" aria-pressed="true">LiDAR fixed</button><button type="button" aria-pressed="false">LiDAR backwards</button></div><button type="button" class="quiet" data-go>Drive again</button></div>
         <canvas class="room" role="img" aria-label="Floor map drawn cell by cell as the robot drives through the room"></canvas>
-        <p class="note">Our map and the path we drove, 5 cm per cell. The scan itself is simulated.</p>`;
-      const cv = el.querySelector('canvas'), ctx = cv.getContext('2d'), [ok, back] = el.querySelectorAll('.pick button');
+        <p class="note">Our map and the path we drove, 5 cm per cell. The scan itself is simulated. <button type="button" class="quiet" data-go>Drive again</button></p>`;
+      const cv = el.querySelector('canvas'), ctx = cv.getContext('2d');
       const W = 170, H = 131; // the saved map turned a quarter to fit a wide panel
       // Corner points of the path in the report figure, 5 px per cell, offset 3 cells from the map figure.
       const pts = [[457, 392], [476, 376], [528, 341], [500, 300], [452, 222], [420, 165], [400, 145], [384, 138], [370, 168], [350, 216], [347, 224], [332, 217], [318, 252], [307, 300], [270, 299], [235, 305], [218, 288], [201, 268], [222, 305], [246, 352], [264, 393], [285, 434], [305, 466], [303, 500], [305, 530], [270, 572], [213, 656], [197, 630], [184, 605], [193, 575], [201, 547], [212, 580], [222, 592], [248, 592], [262, 562], [283, 530], [300, 500], [304, 468], [328, 425], [350, 400], [410, 390], [474, 377]]
@@ -193,19 +192,18 @@
       const buf = document.createElement('canvas'); buf.width = W; buf.height = H;
       const bctx = buf.getContext('2d'), rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
       const C = { free: rgb(colour('--free')), ink: rgb(colour('--ink')), panel: [205, 205, 205] }; // the grey a ROS map uses for unknown space
-      let truth, odds, at = 0, head = 0, hits = [], flip = false;
+      let truth, odds, at = 0, head = 0, hits = [];
       const scan = () => {
         const [px, py] = path[Math.floor(at)], [qx, qy] = path[Math.min(path.length - 1, Math.floor(at) + 3)];
         if (qx !== px || qy !== py) { const h = Math.atan2(qy - py, qx - px); head += Math.atan2(Math.sin(h - head), Math.cos(h - head)) * .35; }
         hits = [];
         for (let a = 0; a < 120; a++) {
-          const w = head + a * Math.PI / 60, s = flip ? -1 : 1, cx = Math.cos(w), cy = Math.sin(w);
+          const w = head + a * Math.PI / 60, cx = Math.cos(w), cy = Math.sin(w);
           for (let r = 1; r < 70; r += .7) {
-            const v = truth[(py + cy * r | 0) * W + (px + cx * r | 0)];
-            if (v === 1 || v === undefined) break;
-            const mx = px + s * cx * r | 0, my = py + s * cy * r | 0;
+            const mx = px + cx * r | 0, my = py + cy * r | 0;
             if (mx < 0 || my < 0 || mx >= W || my >= H) break;
-            const i = my * W + mx;
+            const i = my * W + mx, v = truth[i];
+            if (v === 1) break;
             if (v === 0) { odds[i] = Math.min(9, odds[i] + 3); hits.push([mx, my]); break; }
             odds[i] = Math.max(-4, odds[i] - 1);
           }
@@ -241,9 +239,6 @@
         head = Math.atan2(path[3][1] - path[0][1], path[3][0] - path[0][0]);
         if (still) { for (; at < path.length - 1; at++) scan(); hits = []; draw(); } else { scan(); draw(); wake(); }
       };
-      const mode = f => { flip = f; ok.setAttribute('aria-pressed', !f); back.setAttribute('aria-pressed', f); start(); };
-      ok.addEventListener('click', () => mode(false));
-      back.addEventListener('click', () => mode(true));
       el.querySelector('[data-go]').addEventListener('click', start);
       const img = new Image();
       img.onload = () => {
@@ -314,36 +309,47 @@
       pick(false);
     },
 
-    /* SRCNN: the output is split into equal runs of positions, one per thread. */
+    /* SRCNN: threads share the positions of a real picture and swap the input for the program's output. */
     threads(el) {
-      const W = 36, H = 21, N = W * H;
+      const W = 36, H = 21, N = W * H, k = 16; // each square covers 4 x 4 pixels of the picture
       el.innerHTML = `
         <div class="bar"><label class="range">CPU threads <b></b><input type="range" min="1" max="8" step="1" value="4"></label><button type="button">Run again</button></div>
-        <canvas class="threads" width="${W * 16}" height="${H * 16}" role="img" aria-label="Output image filled in by several threads at once"></canvas>
+        <canvas class="threads" width="${W * k}" height="${H * k}" role="img" aria-label="Close-up of a knitted hat turning from blurry to sharp, several parts at once"></canvas>
         <p class="result" aria-live="polite"></p>
-        <p class="note">Each square is one output position. Every thread takes its own share.</p>`;
+        <p class="note">A close-up of the test picture, before and after the program ran. The speed shown here is not a measurement.</p>`;
       const cv = el.querySelector('canvas'), ctx = cv.getContext('2d'), range = el.querySelector('input');
-      let done = 0;
+      let done = 0, before, after;
       const draw = () => {
-        const n = +range.value, share = Math.ceil(N / n), k = 16;
-        ctx.clearRect(0, 0, cv.width, cv.height);
+        if (!after) return true;
+        const n = +range.value, share = Math.ceil(N / n);
+        ctx.drawImage(before, 0, 0);
+        ctx.fillStyle = colour('--accent');
         for (let i = 0; i < N; i++) {
-          const th = Math.floor(i / share), at = i - th * share;
-          ctx.fillStyle = at < done - 1 ? colour(th % 2 ? '--accent' : '--ink') : at < done ? colour('--free') : '#dfe1e1';
-          ctx.fillRect(i % W * k + 1, Math.floor(i / W) * k + 1, k - 2, k - 2);
+          const at = i % share, x = i % W * k, y = Math.floor(i / W) * k;
+          if (at < done - 1) ctx.drawImage(after, x, y, k, k, x, y, k, k); else if (at < done) ctx.fillRect(x, y, k, k);
         }
         return done < share + 1;
       };
-      const wake = loop(cv, dt => { done += dt * N / 6; return draw(); });
+      const wake = loop(cv, dt => { if (after) done += dt * N / 6; return draw(); });
       const start = () => {
         const n = +range.value;
         el.querySelector('b').textContent = n;
-        el.querySelector('.result').textContent = n === 1 ? `One thread computes all ${N} positions.` : `${n} threads, up to ${Math.ceil(N / n)} positions each.`;
+        el.querySelector('.result').textContent = n === 1 ? 'One thread sharpens the whole picture.' : `${n} threads, each sharpening its own part.`;
         done = still ? N + 2 : 0; draw(); if (!still) wake();
       };
       range.addEventListener('input', start);
       el.querySelector('button').addEventListener('click', start);
-      start();
+      const img = new Image();
+      img.onload = () => {
+        [before, after] = [0, 1].map(half => {
+          const c = document.createElement('canvas'), g = c.getContext('2d');
+          c.width = cv.width; c.height = cv.height; g.imageSmoothingQuality = 'high';
+          g.drawImage(img, 0, half * img.height / 2, img.width, img.height / 2, 0, 0, c.width, c.height);
+          return c;
+        });
+        start();
+      };
+      img.src = new URL('srcnn.png', root);
     },
   };
 

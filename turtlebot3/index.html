@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mapping an office and driving through it with TurtleBot3 | Tae Joo Lee</title>
   <meta name="description" content="How a backwards LiDAR broke our map, and how the robot reached all 11 goals after we fixed it.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tae Joo Lee">
+  <meta property="og:title" content="Mapping an office and driving through it with TurtleBot3">
+  <meta property="og:description" content="How a backwards LiDAR broke our map, and how the robot reached all 11 goals after we fixed it.">
+  <meta property="og:url" content="https://parameter-space.github.io/turtlebot3/">
+  <meta property="og:image" content="https://parameter-space.github.io/assets/card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tae Joo Lee. I work on making reasoning models answer faster.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://parameter-space.github.io/turtlebot3/">
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,7 +35,7 @@
   </div>
   <div class="stage"><div class="demo" data-demo="robot"></div></div>
   <article class="prose">
-    <p>We drove a TurtleBot3 around an office to build a map from its LiDAR, then let it drive on its own. In the first map the walls appeared twice, and the robot kept losing track of where it was.</p>
+    <p>We drove a TurtleBot3 around an office to build a map from its LiDAR, then let it drive on its own. In the first map the walls came out thick and some appeared twice. When the robot drove with that map, its estimated position suddenly jumped.</p>
     <p>To find out why, we compared the wheel record with the distance the LiDAR measured straight ahead. When the robot drives forward, that distance should shrink. In 227 of 264 forward moves it grew. The LiDAR was mounted 180 degrees the wrong way. After we corrected the direction and mapped the office again, the distance shrank in 415 of 444 forward moves.</p>
     <h2>Driving on its own</h2>
     <p>With the new map we gave the robot one goal at a time in RViz. It worked out its position, planned a path and steered around obstacles with the ROS navigation stack. In the final run it reached all 11 goals, each to within 5 cm.</p>

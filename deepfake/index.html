@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Detecting deepfake faces | Tae Joo Lee</title>
   <meta name="description" content="Training a deepfake face detector when the test images look different from the training data.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tae Joo Lee">
+  <meta property="og:title" content="Detecting deepfake faces">
+  <meta property="og:description" content="Training a deepfake face detector when the test images look different from the training data.">
+  <meta property="og:url" content="https://parameter-space.github.io/deepfake/">
+  <meta property="og:image" content="https://parameter-space.github.io/assets/card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tae Joo Lee. I work on making reasoning models answer faster.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://parameter-space.github.io/deepfake/">
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,8 +41,9 @@
     <h2>Changing the data instead of the model</h2>
     <p>The older datasets did not look like the images that current generators make. So the team added over 4,000 synthetic faces from recent image generators, varied in age, lighting, expression and accessories.</p>
     <figure>
-      <img src="../assets/deepfake-umap.png" alt="UMAP plot of face images" width="900" height="872" loading="lazy">
-      <figcaption>The added synthetic faces (red) next to faces from two real datasets (blue and orange), embedded with DINOv2 and drawn with UMAP. The few green points are competition samples.</figcaption>
+      <img src="../assets/deepfake-umap.png" alt="Scatter plot. Most of the added synthetic faces sit to the left of the real faces." width="817" height="574" loading="lazy">
+      <div class="key" aria-hidden="true"><span style="--c:#8b8e8f">Real faces</span><span style="--c:var(--accent)">Synthetic faces we added</span><span style="--c:var(--ink)">Competition samples</span></div>
+      <figcaption>Each dot is one image, and similar images are close together. Most of the added faces sit apart from the real ones. A few groups of them lie outside this view. Embedded with DINOv2 and drawn with UMAP.</figcaption>
     </figure>
     <p>We trained on the older datasets first, then continued on the new faces mixed with some of the old ones so the model would not forget them. Together with a lower decision threshold, this gave our best submission, a Macro F1 of 0.67. On outside data the scores stayed lower, and the model still leaned toward calling images real.</p>
   </article>
