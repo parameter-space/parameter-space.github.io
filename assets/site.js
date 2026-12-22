@@ -43,7 +43,8 @@
     // draft: words the small model proposes. keep: how many the large model accepts. It then adds the next word itself.
     const plan = [
       { draft: [0, 1, 2, 3], keep: 4, add: 4 },
-      { draft: [5, 6, 7], wrong: 'questions.', keep: 2, add: 7 },
+      { draft: [5, 6, 7, 8], wrong: 'bigger', keep: 3, add: 8 },
+      { draft: [9, 10], keep: 2 },
     ];
     const play = async () => {
       again.hidden = true;
@@ -66,7 +67,7 @@
           words[p.add].className = 'w';
         }
       }
-      say.textContent = 'The large model checked this sentence twice instead of writing all 8 words one by one.';
+      say.textContent = 'This is speculative decoding: a small model drafts and a large model corrects.';
       again.hidden = still;
     };
     again.addEventListener('click', play);
