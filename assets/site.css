@@ -127,7 +127,7 @@ input[type=range] { flex: 1 1 8rem; min-width: 0; height: 1.75rem; margin: 0; ac
 .pano img.on { opacity: 1; }
 .outs { width: 100%; height: auto; }
 .ends { display: flex; justify-content: space-between; margin-top: .35rem; color: var(--muted); font-size: .9rem; }
-.threads { width: 100%; max-width: 700px; aspect-ratio: 36 / 21; }
+.threads { width: 100%; max-width: 520px; aspect-ratio: 36 / 21; image-rendering: pixelated; }
 
 /* Background */
 .back { margin-top: 2.75rem; }
@@ -165,7 +165,6 @@ td.n, th.n { text-align: right; padding-right: 0; padding-left: 1rem; font-varia
   .tile[aria-current] { padding-left: calc(.6rem + 1px); }
   .tiles h2 { padding-left: .6rem; }
   .sheet .trio, .sheet .trio + img { max-width: 525px; }
-  .threads { max-width: 585px; }
   .sheet { min-height: 44.2rem; padding: 1.4rem 1.4rem 1.5rem; }
   .room { max-width: 340px; }
   .sheet h3 { font-size: 1.35rem; }

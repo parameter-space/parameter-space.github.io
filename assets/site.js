@@ -309,47 +309,36 @@
       pick(false);
     },
 
-    /* SRCNN: threads share the positions of a real picture and swap the input for the program's output. */
+    /* SRCNN: the output is split into equal runs of positions, one per thread. */
     threads(el) {
-      const W = 36, H = 21, N = W * H, k = 16; // each square covers 4 x 4 pixels of the picture
+      const W = 36, H = 21, N = W * H;
       el.innerHTML = `
         <div class="bar"><label class="range">CPU threads <b></b><input type="range" min="1" max="8" step="1" value="4"></label><button type="button">Run again</button></div>
-        <canvas class="threads" width="${W * k}" height="${H * k}" role="img" aria-label="Close-up of a knitted hat turning from blurry to sharp, several parts at once"></canvas>
+        <canvas class="threads" width="${W * 16}" height="${H * 16}" role="img" aria-label="Output image filled in by several threads at once"></canvas>
         <p class="result" aria-live="polite"></p>
-        <p class="note">A close-up of the test picture, before and after the program ran. The speed shown here is not a measurement.</p>`;
+        <p class="note">Each square is one output position. Every thread takes its own share.</p>`;
       const cv = el.querySelector('canvas'), ctx = cv.getContext('2d'), range = el.querySelector('input');
-      let done = 0, before, after;
+      let done = 0;
       const draw = () => {
-        if (!after) return true;
-        const n = +range.value, share = Math.ceil(N / n);
-        ctx.drawImage(before, 0, 0);
-        ctx.fillStyle = colour('--accent');
+        const n = +range.value, share = Math.ceil(N / n), k = 16;
+        ctx.clearRect(0, 0, cv.width, cv.height);
         for (let i = 0; i < N; i++) {
-          const at = i % share, x = i % W * k, y = Math.floor(i / W) * k;
-          if (at < done - 1) ctx.drawImage(after, x, y, k, k, x, y, k, k); else if (at < done) ctx.fillRect(x, y, k, k);
+          const th = Math.floor(i / share), at = i - th * share;
+          ctx.fillStyle = at < done - 1 ? colour(th % 2 ? '--accent' : '--ink') : at < done ? colour('--free') : '#dfe1e1';
+          ctx.fillRect(i % W * k + 1, Math.floor(i / W) * k + 1, k - 2, k - 2);
         }
         return done < share + 1;
       };
-      const wake = loop(cv, dt => { if (after) done += dt * N / 6; return draw(); });
+      const wake = loop(cv, dt => { done += dt * N / 6; return draw(); });
       const start = () => {
         const n = +range.value;
         el.querySelector('b').textContent = n;
-        el.querySelector('.result').textContent = n === 1 ? 'One thread sharpens the whole picture.' : `${n} threads, each sharpening its own part.`;
+        el.querySelector('.result').textContent = n === 1 ? `One thread computes all ${N} positions.` : `${n} threads, up to ${Math.ceil(N / n)} positions each.`;
         done = still ? N + 2 : 0; draw(); if (!still) wake();
       };
       range.addEventListener('input', start);
       el.querySelector('button').addEventListener('click', start);
-      const img = new Image();
-      img.onload = () => {
-        [before, after] = [0, 1].map(half => {
-          const c = document.createElement('canvas'), g = c.getContext('2d');
-          c.width = cv.width; c.height = cv.height; g.imageSmoothingQuality = 'high';
-          g.drawImage(img, 0, half * img.height / 2, img.width, img.height / 2, 0, 0, c.width, c.height);
-          return c;
-        });
-        start();
-      };
-      img.src = new URL('srcnn.png', root);
+      start();
     },
   };
 
