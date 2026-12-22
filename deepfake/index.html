@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detecting deepfake faces | Tae Joo Lee</title>
+  <meta name="description" content="Training a deepfake face detector when the test images look different from the training data.">
+  <link rel="canonical" href="https://parameter-space.github.io/deepfake/">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top"><a href="../">Tae Joo Lee</a><a href="../#deepfake">All projects</a></header>
+<main id="main">
+<div class="wrap">
+<div class="paper">
+  <div class="phead">
+    <h1>Detecting deepfake faces</h1>
+    <p class="meta">Team lead, team of four, October to November 2025</p>
+    <p class="go"><a href="https://github.com/parameter-space/DeepfakeDetection">Code on GitHub</a></p>
+  </div>
+  <div class="stage"><div class="demo" data-demo="outputs"></div></div>
+  <article class="prose">
+    <p>This was a competition to tell real face photos from synthetic ones. I led the team, chose XceptionNet as the model, automated its training, and wrote the code that tested it on data from outside the competition.</p>
+    <p>Our first models looked good on our own validation set and did poorly in the competition. The plot above shows why. After six epochs the model separated real and synthetic faces in the datasets it was trained on. On a dataset it had never seen, the two stayed mixed together.</p>
+    <h2>Changing the data instead of the model</h2>
+    <p>The older datasets did not look like the images that current generators make. So the team added over 4,000 synthetic faces from recent image generators, varied in age, lighting, expression and accessories.</p>
+    <figure>
+      <img src="../assets/deepfake-umap.png" alt="UMAP plot of face images" width="900" height="872" loading="lazy">
+      <figcaption>The added synthetic faces (red) next to faces from two real datasets (blue and orange), embedded with DINOv2 and drawn with UMAP. The few green points are competition samples.</figcaption>
+    </figure>
+    <p>We trained on the older datasets first, then continued on the new faces mixed with some of the old ones so the model would not forget them. Together with a lower decision threshold, this gave our best submission, a Macro F1 of 0.67. On outside data the scores stayed lower, and the model still leaned toward calling images real.</p>
+  </article>
+</div>
+</div>
+</main>
+</body>
+</html>

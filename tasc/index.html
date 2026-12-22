@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finding the object when a Vision Transformer looks at the background | Tae Joo Lee</title>
+  <meta name="description" content="TASC, a score for picking object patches in a Vision Transformer that does not depend on channel order.">
+  <link rel="canonical" href="https://parameter-space.github.io/tasc/">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top"><a href="../">Tae Joo Lee</a><a href="../#tasc">All projects</a></header>
+<main id="main">
+<div class="wrap">
+<div class="paper">
+  <div class="phead">
+    <h1>Finding the object when a Vision Transformer looks at the background</h1>
+    <p class="meta">Team of three, April to June 2026. I worked on the method, the experiments and the presentation.</p>
+    <p class="go"><a href="https://github.com/parameter-space/Vision-Transformer-High-Norm-Artifact-Mitigation">Code on GitHub</a></p>
+  </div>
+  <div class="stage"><div class="demo" data-demo="channels"></div></div>
+  <article class="prose">
+    <p>A Vision Transformer cuts an image into small patches. Sometimes patches of empty background get larger values than the object itself. A method called LaSt-ViT deals with this by smoothing the channel values of each patch with an FFT and measuring how far they move.</p>
+    <p>An FFT compares neighboring channels. In a neural network the channels have no natural order, so their neighbors are arbitrary. Shuffle them and the smoothed curve changes, although the values are the same.</p>
+    <p>My first idea was to compare each channel with its neighbors directly. I called it TCIG. It was not clearly better than the FFT, and it still depended on the order.</p>
+    <h2>TASC</h2>
+    <p>Background patches tend to have a few channels with very large values. TASC measures exactly that, with the ratio between the L1 and L2 norms of a patch. We swapped only the score and kept everything else the same.</p>
+    <figure>
+      <img src="../assets/tasc-patches.jpg" alt="Input, FFT and TASC results for a running dog and a cat" width="1024" height="710" loading="lazy">
+      <figcaption>Patches chosen by each score, brighter meaning higher. FFT also picks patches in the background. TASC stays around the animal.</figcaption>
+    </figure>
+    <div class="scroll"><table>
+      <thead><tr><th>Score</th><th class="n">Top patch on the object</th><th class="n">Classification accuracy</th></tr></thead>
+      <tbody><tr><td>FFT</td><td class="n">28.42%</td><td class="n">92.30%</td></tr><tr><td>TASC</td><td class="n">65.31%</td><td class="n">92.16%</td></tr></tbody>
+    </table></div>
+    <p>This was measured on ImageNet-100 with a pretrained ViT-S/16 and one random seed, so it may not carry over to other models or datasets.</p>
+  </article>
+</div>
+</div>
+</main>
+</body>
+</html>

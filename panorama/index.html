@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stitching a panorama with NumPy | Tae Joo Lee</title>
+  <meta name="description" content="A panorama stitcher written in NumPy, and what went wrong on the way.">
+  <link rel="canonical" href="https://parameter-space.github.io/panorama/">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top"><a href="../">Tae Joo Lee</a><a href="../#panorama">All projects</a></header>
+<main id="main">
+<div class="wrap">
+<div class="paper">
+  <div class="phead">
+    <h1>Stitching a panorama with NumPy</h1>
+    <p class="meta">December 2025</p>
+    <p class="go"><a href="https://github.com/parameter-space/ImageStitching">Code on GitHub</a></p>
+  </div>
+  <div class="stage"><div class="demo" data-demo="panorama"></div></div>
+  <article class="prose">
+    <p>The program finds corners in each photo, matches them between neighbors, drops wrong matches with RANSAC, and estimates how one photo maps onto the next. Then it warps everything onto one canvas and evens out the colors. I wrote these steps in NumPy. OpenCV only reads and saves the images.</p>
+    <p>At first each photo was placed relative to the one before it. Small errors added up, the photos near the ends fanned out, and the canvas grew until the program ran out of memory. The first attempt above shows how that looked.</p>
+    <p>I switched to using the middle photo as the reference and working outward in both directions. When a photo still stretched too much, I blended in an affine transform, which keeps parallel lines parallel. That keeps the size under control but loses some of the fine perspective, and you can still see a few seams.</p>
+  </article>
+</div>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapping an office and driving through it with TurtleBot3 | Tae Joo Lee</title>
+  <meta name="description" content="How a backwards LiDAR broke our map, and how the robot reached all 11 goals after we fixed it.">
+  <link rel="canonical" href="https://parameter-space.github.io/turtlebot3/">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top"><a href="../">Tae Joo Lee</a><a href="../#turtlebot3">All projects</a></header>
+<main id="main">
+<div class="wrap">
+<div class="paper">
+  <div class="phead">
+    <h1>Mapping an office and driving through it with TurtleBot3</h1>
+    <p class="meta">Team of five, November to December 2026. I worked on the mapping, the navigation, the LiDAR problem and the replay.</p>
+  </div>
+  <div class="stage"><div class="demo" data-demo="robot"></div></div>
+  <article class="prose">
+    <p>We drove a TurtleBot3 around an office to build a map from its LiDAR, then let it drive on its own. In the first map the walls appeared twice, and the robot kept losing track of where it was.</p>
+    <p>To find out why, we compared the wheel record with the distance the LiDAR measured straight ahead. When the robot drives forward, that distance should shrink. In 227 of 264 forward moves it grew. The LiDAR was mounted 180 degrees the wrong way. After we corrected the direction and mapped the office again, the distance shrank in 415 of 444 forward moves.</p>
+    <h2>Driving on its own</h2>
+    <p>With the new map we gave the robot one goal at a time in RViz. It worked out its position, planned a path and steered around obstacles with the ROS navigation stack. In the final run it reached all 11 goals, each to within 5 cm.</p>
+    <figure>
+      <div class="two"><img src="../assets/rviz-1.jpg" alt="A goal arrow placed on the map" width="393" height="322" loading="lazy"><img src="../assets/rviz-2.jpg" alt="The planned path to the goal" width="393" height="322" loading="lazy"><img src="../assets/rviz-3.jpg" alt="The robot driving along the path" width="393" height="322" loading="lazy"><img src="../assets/rviz-4.jpg" alt="The robot at the goal" width="393" height="322" loading="lazy"></div>
+      <figcaption>One goal in RViz: setting it, planning the path, driving, and arriving.</figcaption>
+    </figure>
+    <h2>Rebuilding the map without the robot</h2>
+    <p>We also rebuilt the map twice from the recorded sensor data alone. The walls agreed with the original to within one cell for 90.7% and 93.8% of the wall cells. That shows the map can be reproduced. We did not have a floor plan to check it against.</p>
+  </article>
+</div>
+</div>
+</main>
+</body>
+</html>
