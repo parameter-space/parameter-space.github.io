@@ -27,16 +27,16 @@ small { font-size: inherit; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; background: var(--free); padding: .5rem .8rem; z-index: 2; }
 .go { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin-top: .9rem; }
-.button { display: inline-block; min-width: 5.5rem; text-align: center; text-decoration: none; }
-button, .button { padding: .28rem .75rem; border: 1px solid var(--ink); border-radius: 0; background: var(--free); color: var(--ink); font: 400 .95rem/1.5 var(--font); cursor: pointer; }
-button:hover, .button:hover { border-color: var(--accent); color: var(--accent); }
+button { padding: .28rem .75rem; border: 1px solid var(--ink); border-radius: 0; background: var(--free); color: var(--ink); font: 400 .95rem/1.5 var(--font); cursor: pointer; }
+button:hover { border-color: var(--accent); color: var(--accent); }
 button.quiet { padding: 0; border: 0; background: none; color: var(--accent); font-size: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 button.quiet:hover { text-decoration-thickness: 2px; }
 
 /* Introduction */
 .intro { display: grid; grid-template-columns: minmax(0, 1fr) 14rem; column-gap: 3rem; align-items: center; padding-top: clamp(1.75rem, 4vw, 3rem); padding-bottom: clamp(2rem, 4vw, 2.75rem); }
 .me { text-align: center; font-size: .97rem; line-height: 1.6; }
-.me .button { margin-top: .7rem; }
+.cv { display: inline-block; margin-top: .75rem; padding: 0 1.35rem; border-radius: 1rem; background: var(--free); font-size: .92rem; font-weight: 500; line-height: 1.8rem; text-decoration: none; transition: background .15s, color .15s; }
+.cv:hover { background: var(--accent); color: var(--free); }
 .name { font-size: 1.15rem; font-weight: 500; }
 .name span { margin-left: .35rem; color: var(--muted); font-weight: 400; }
 .intro h1 { font-size: clamp(1.95rem, 4.3vw, 2.9rem); line-height: 1.16; }
