@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://parameter-space.github.io/assets/card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Tae Joo Lee. I work on making AI models faster and easier to understand.">
+  <meta property="og:image:alt" content="Tae Joo Lee. I study what AI models look at and how they can run faster.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://parameter-space.github.io/deepfake/">
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
@@ -37,15 +37,15 @@
   <div class="stage"><div class="demo" data-demo="outputs"></div></div>
   <article class="prose">
     <p>This was a competition to tell real face photos from synthetic ones. I led the team, chose XceptionNet as the model, automated its training, and wrote the code that tested it on data from outside the competition.</p>
-    <p>Our first models looked good on our own validation set and did poorly in the competition. The plot above shows why. After six epochs the model separated real and synthetic faces in the datasets it was trained on. On a dataset it had never seen, the two stayed mixed together.</p>
-    <h2>Changing the data instead of the model</h2>
-    <p>The older datasets did not look like the images that current generators make. So the team added over 4,000 synthetic faces from recent image generators, varied in age, lighting, expression and accessories.</p>
+    <p>Our first models looked good on our own validation set but did poorly in the competition. After six epochs, the model in the plot above separated real and synthetic faces in the datasets it was trained on. On a dataset it had never seen, the two stayed mixed together. We think the same thing happened with the competition images.</p>
+    <h2>Adding newer faces</h2>
+    <p>The synthetic faces in the older datasets did not look like the ones that current generators make. So the team added more than 4,000 new ones from recent image generators, with different ages, lighting, expressions, and accessories.</p>
     <figure>
       <img src="../assets/deepfake-umap.png" alt="Scatter plot. Most of the added synthetic faces sit to the left of the real faces." width="817" height="574" loading="lazy">
-      <div class="key" aria-hidden="true"><span style="--c:#8b8e8f">Real faces</span><span style="--c:var(--accent)">Synthetic faces we added</span><span style="--c:var(--ink)">Competition samples</span></div>
-      <figcaption>Each dot is one image, and similar images are close together. Most of the added faces sit apart from the real ones. A few groups of them lie outside this view. Embedded with DINOv2 and drawn with UMAP.</figcaption>
+      <div class="key" aria-hidden="true"><span style="--c:#8b8e8f">Real faces</span><span style="--c:var(--accent)">Synthetic faces we added</span></div>
+      <figcaption>Each dot is one image, and similar images are close together. Most of the added faces sit apart from the real ones, some so far away that they fall outside this view. Embedded with DINOv2 and drawn with UMAP.</figcaption>
     </figure>
-    <p>We trained on the older datasets first, then continued on the new faces mixed with some of the old ones so the model would not forget them. Together with a lower decision threshold, this gave our best submission, a Macro F1 of 0.67. On outside data the scores stayed lower, and the model still leaned toward calling images real.</p>
+    <p>We trained on the older datasets first, then continued on the new faces mixed with some of the old ones so the model would not forget them. On an outside dataset the model still called most images real, so we lowered its decision threshold. That gave our best competition score, a Macro F1 of 0.67. The score is for the competition’s test images and does not show how well the model would find deepfakes elsewhere.</p>
   </article>
 </div>
 </div>

@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Finding the object when a Vision Transformer looks at the background | Tae Joo Lee</title>
-  <meta name="description" content="TASC, a score for picking object patches in a Vision Transformer that does not depend on channel order.">
+  <meta name="description" content="TASC, a score for picking the object patches in a Vision Transformer. It does not depend on the order of the channels.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tae Joo Lee">
   <meta property="og:title" content="Finding the object when a Vision Transformer looks at the background">
-  <meta property="og:description" content="TASC, a score for picking object patches in a Vision Transformer that does not depend on channel order.">
+  <meta property="og:description" content="TASC, a score for picking the object patches in a Vision Transformer. It does not depend on the order of the channels.">
   <meta property="og:url" content="https://parameter-space.github.io/tasc/">
   <meta property="og:image" content="https://parameter-space.github.io/assets/card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Tae Joo Lee. I work on making AI models faster and easier to understand.">
+  <meta property="og:image:alt" content="Tae Joo Lee. I study what AI models look at and how they can run faster.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://parameter-space.github.io/tasc/">
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
@@ -31,26 +31,27 @@
 <div class="paper">
   <div class="phead">
     <h1>Finding the object when a Vision Transformer looks at the background</h1>
-    <p class="meta">Team of three, April to June 2026. I worked on the method, the experiments and the presentation.</p>
+    <p class="meta">Team of three, April to June 2026. I worked on the method, the experiments, and the presentation.</p>
     <p class="go"><a href="https://github.com/parameter-space/Vision-Transformer-High-Norm-Artifact-Mitigation">Code on GitHub</a></p>
   </div>
   <div class="stage"><div class="demo" data-demo="channels"></div></div>
   <article class="prose">
-    <p>A Vision Transformer cuts an image into small patches. Sometimes patches of empty background get larger values than the object itself. A method called LaSt-ViT deals with this by smoothing the channel values of each patch with an FFT and measuring how far they move.</p>
-    <p>An FFT compares neighboring channels. In a neural network the channels have no natural order, so their neighbors are arbitrary. Shuffle them and the smoothed curve changes, although the values are the same.</p>
-    <p>My first idea was to compare each channel with its neighbors directly. I called it TCIG. It was not clearly better than the FFT, and it still depended on the order.</p>
+    <p>A Vision Transformer cuts an image into small patches. Sometimes patches of empty background get larger values than the object itself. A method called LaSt-ViT deals with this by smoothing the channel values of each patch with an FFT. For each channel, it then keeps the patches whose values change least.</p>
+    <p>The smoothing blends each channel with its neighbors. In a neural network the channels have no natural order, so their neighbors are arbitrary. Shuffle them and the smoothed curve changes, although the values are the same.</p>
+    <p>My first method, TCIG, was a simpler test of the same idea. If smoothing over neighboring channels is what makes the FFT score work, comparing each channel with its neighbors directly should work too. It was not clearly better than the FFT, and it still depended on the order.</p>
     <h2>TASC</h2>
-    <p>Background patches tend to have a few channels with very large values. TASC measures exactly that, with the ratio between the L1 and L2 norms of a patch. We swapped only the score and kept everything else the same.</p>
+    <p>Background patches tend to have a few channels with very large values. I proposed TASC, short for Token Activation Spike Clipping, to measure exactly that. It uses the ratio between the L1 and L2 norms of a patch, so a patch with a few spikes gets a low score. We swapped only the score and kept everything else the same.</p>
     <figure>
-      <div class="trio" aria-hidden="true"><span>Photo</span><span>FFT, the earlier method</span><span>TASC</span></div>
+      <div class="trio" aria-hidden="true"><span>Photo</span><span>FFT<i>, the earlier method</i></span><span>TASC</span></div>
       <img src="../assets/tasc-picks.jpg" alt="A running dog and a cat. FFT mostly picks patches in the grass and the carpet. TASC picks patches on the animals." width="1011" height="649" loading="lazy">
-      <figcaption>Each small box is a patch the method picked, with its score. Brighter areas scored higher. FFT mostly picks the background here, and TASC picks the animal.</figcaption>
+      <figcaption>Each small box is a patch the method picked, with its score. Brighter areas scored higher, and scores can only be compared within one picture. FFT mostly picks the background here, and TASC picks the animal.</figcaption>
     </figure>
     <div class="scroll"><table>
-      <thead><tr><th>Score</th><th class="n">Top patch on the object</th><th class="n">Classification accuracy</th></tr></thead>
+      <thead><tr><th>Method</th><th class="n">Top patch on the object</th><th class="n">Classification accuracy</th></tr></thead>
       <tbody><tr><td>FFT</td><td class="n">28.42%</td><td class="n">92.30%</td></tr><tr><td>TASC</td><td class="n">65.31%</td><td class="n">92.16%</td></tr></tbody>
     </table></div>
-    <p>This was measured on ImageNet-100 with a pretrained ViT-S/16 and one random seed, so it may not carry over to other models or datasets.</p>
+    <p>“Top patch on the object” is the share of validation images whose highest-scoring patch falls inside the object’s bounding box. Both columns were measured on ImageNet-100 with a pretrained ViT-S/16, 7 patches per channel, and one random seed. With 98 patches per channel the gap was smaller, 26.33% for the FFT and 36.43% for TASC. In a model we trained from scratch, TASC came out slightly below the FFT on a related measure.</p>
+    <p>We could not reproduce the localization result that the LaSt-ViT paper reports for its FFT. The numbers above compare the two scores in our own setup and may not carry over to other models or datasets.</p>
   </article>
 </div>
 </div>

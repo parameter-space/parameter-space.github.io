@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tae Joo Lee</title>
-  <meta name="description" content="Tae Joo Lee, undergraduate researcher in Artificial Intelligence at Kyung Hee University. I work on making AI models faster and easier to understand.">
+  <meta name="description" content="Tae Joo Lee, undergraduate researcher in AI at Kyung Hee University in Korea. I study what AI models look at and how they can run faster.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tae Joo Lee">
   <meta property="og:title" content="Tae Joo Lee">
-  <meta property="og:description" content="Tae Joo Lee, undergraduate researcher in Artificial Intelligence at Kyung Hee University. I work on making AI models faster and easier to understand.">
+  <meta property="og:description" content="Tae Joo Lee, undergraduate researcher in AI at Kyung Hee University in Korea. I study what AI models look at and how they can run faster.">
   <meta property="og:url" content="https://parameter-space.github.io/">
   <meta property="og:image" content="https://parameter-space.github.io/assets/card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Tae Joo Lee. I work on making AI models faster and easier to understand.">
+  <meta property="og:image:alt" content="Tae Joo Lee. I study what AI models look at and how they can run faster.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://parameter-space.github.io/">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -23,17 +23,19 @@
   <link rel="stylesheet" href="assets/site.css">
   <script src="assets/site.js" defer></script>
   <noscript><style>.desk { display: block !important; } .desk .sheet[hidden] { display: block !important; }</style></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500&amp;text=%EC%9D%B4%ED%83%9C%EC%A3%BC&amp;display=swap">
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
 <main>
 <section class="wrap intro">
   <div>
-    <h1 data-headline><span class="w">I</span> <span class="w">work</span> <span class="w">on</span> <span class="w">making</span> <span class="w">AI</span> <span class="w">models</span> <span class="w">faster</span> <span class="w">and</span> <span class="w">easier</span> <span class="w">to</span> <span class="w">understand.</span></h1>
-    <p class="passes"><span data-passes>In speculative decoding, a small model drafts the next words and a large model checks them all at once.</span>&nbsp;<button type="button" class="replay" data-again aria-label="Play again" title="Play again" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9L20 8.5M20 3.5v5h-5"/></svg></button></p>
+    <h1 data-headline><span class="w">I</span> <span class="w">study</span> <span class="w">what</span> <span class="w">AI</span> <span class="w">models</span> <span class="w">look</span> <span class="w">at</span> <span class="w">and</span> <span class="w">how</span> <span class="w">they</span> <span class="w">can</span> <span class="w">run</span> <span class="w">faster.</span></h1>
+    <p class="passes"><span data-passes>The headline imitates speculative decoding: a small model drafts and a large one corrects.</span>&nbsp;<button type="button" class="replay" data-again aria-label="Play again" title="Play again" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9L20 8.5M20 3.5v5h-5"/></svg></button></p>
     <div class="hello">
-      <p>I’m Tae Joo Lee, an undergraduate researcher studying Artificial Intelligence at Kyung Hee University. I’m interested in efficient inference, continual learning, and reinforcement learning.</p>
-      <p>A lot of my work has been finding out why things go wrong, from a vision method whose scores changed with the order of its channels to a robot with its LiDAR mounted backwards.</p>
+      <p>I’m Tae Joo Lee, an undergraduate researcher in AI at Kyung Hee University in Korea. My research looks at whether a model bases its answer on the right evidence, and at how to get that answer faster.</p>
+      <p>I have worked on projects in language models, computer vision, and robotics, both on my own and in teams. I mainly use Python and PyTorch, and C++ or ROS when a project needs them.</p>
+      <p>My research interests are efficient inference, continual learning, and reinforcement learning.</p>
     </div>
   </div>
   <div class="me">
@@ -49,32 +51,30 @@
   <nav class="tiles" aria-label="Choose a project">
     <h2>Research</h2>
     <a class="tile" href="#speculative-decoding" aria-current="true"><svg viewBox="0 0 150 100" aria-hidden="true"><g font-size="17.5"><text x="14" y="34" fill="var(--ink)">models answer</text><text x="14" y="59" fill="#858a8b" text-decoration="line-through">questions.</text><text x="14" y="84" fill="var(--accent)" font-weight="500">faster.</text></g></svg><span>Speeding up reasoning models</span></a>
-    <a class="tile" href="#ezpc"><svg viewBox="0 0 150 100" aria-hidden="true"><text x="14" y="30" font-size="15" fill="var(--ink)">“a whitish throat”</text><rect x="14" y="44" width="99" height="10" fill="var(--accent)"/><rect x="14" y="60" width="94" height="10" fill="var(--accent)"/><rect x="14" y="76" width="52" height="10" fill="#9b9d9e"/></svg><span>Checking a bird classifier’s reasons</span></a>
-    <a class="tile" href="#tasc"><img src="assets/tile-tasc.jpg" alt="" width="330" height="220"><span>Telling objects from background</span></a>
+    <a class="tile" href="#ezpc"><svg viewBox="0 0 150 100" aria-hidden="true"><text x="7" y="29" font-size="16.8" fill="var(--ink)">“a whitish throat”</text><rect x="8" y="44" width="113" height="10" fill="var(--accent)"/><rect x="8" y="60" width="108" height="10" fill="var(--accent)"/><rect x="8" y="76" width="59" height="10" fill="#9b9d9e"/></svg><span>Checking a bird classifier’s reasons</span></a>
+    <a class="tile" href="#tasc"><img src="assets/tile-tasc.jpg" alt="" width="330" height="220"><span>Telling objects from the background</span></a>
     <h2>Projects</h2>
-    <a class="tile" href="#turtlebot3"><img src="assets/tile-robot.jpg" alt="" width="330" height="220"><span>Making a robot drive itself</span></a>
+    <a class="tile" href="#turtlebot3"><img src="assets/tile-robot-map.png" alt="" width="330" height="220"><span>Making a robot drive itself</span></a>
     <a class="tile" href="#deepfake"><svg viewBox="0 0 150 100" aria-hidden="true"><path fill="#9b9d9e" fill-opacity=".7" d="M1 92V91H4V92H7V90H10V90H13V89H16V86H19V74H22V69H24V61H27V52H30V62H33V30H36V27H39V38H42V22H45V23H48V20H51V14H54V29H57V42H59V45H62V37H65V56H68V53H71V52H74V59H77V63H80V57H83V74H86V75H89V79H91V82H94V87H97V86H100V90H103V90H106V90H109V90H112V91H115V91H118V92H121V92H124V92H126V92H129V92H132V92H135V92H138V92H141V92H144V92H147V92Z"/><path fill="var(--accent)" fill-opacity=".62" d="M1 92V92H4V92H7V92H10V92H13V92H16V92H19V92H22V91H24V90H27V90H30V91H33V89H36V87H39V89H42V88H45V86H48V85H51V82H54V81H57V84H59V82H62V69H65V65H68V78H71V63H74V65H77V69H80V62H83V58H86V58H89V58H91V54H94V54H97V43H100V36H103V40H106V27H109V20H112V16H115V16H118V36H121V37H124V43H126V55H129V63H132V73H135V87H138V88H141V91H144V91H147V92Z"/><path stroke="var(--ink)" d="M0 92.5H150"/></svg><span>Detecting deepfake faces</span></a>
     <a class="tile" href="#panorama"><img src="assets/tile-panorama.jpg" alt="" width="330" height="220"><span>Stitching ten photos into one</span></a>
-    <a class="tile" href="#srcnn"><svg viewBox="0 0 150 100" aria-hidden="true"><rect x="9" y="6" width="9.5" height="9.5" fill="var(--ink)"/><rect x="20" y="6" width="9.5" height="9.5" fill="var(--ink)"/><rect x="31" y="6" width="9.5" height="9.5" fill="var(--ink)"/><rect x="42" y="6" width="9.5" height="9.5" fill="var(--ink)"/><rect x="53" y="6" width="9.5" height="9.5" fill="var(--ink)"/><rect x="64" y="6" width="9.5" height="9.5" fill="var(--ink)"/><rect x="75" y="6" width="9.5" height="9.5" fill="var(--ink)"/><rect x="86" y="6" width="9.5" height="9.5" fill="var(--ink)"/><rect x="97" y="6" width="9.5" height="9.5" fill="var(--ink)"/><rect x="108" y="6" width="9.5" height="9.5" fill="var(--ink)"/><rect x="119" y="6" width="9.5" height="9.5" fill="var(--ink)"/><rect x="130" y="6" width="9.5" height="9.5" fill="var(--ink)"/><rect x="9" y="17" width="9.5" height="9.5" fill="var(--ink)"/><rect x="20" y="17" width="9.5" height="9.5" fill="var(--ink)"/><rect x="31" y="17" width="9.5" height="9.5" fill="var(--ink)"/><rect x="42" y="17" width="9.5" height="9.5" fill="var(--ink)"/><rect x="53" y="17" width="9.5" height="9.5" fill="var(--ink)"/><rect x="64" y="17" width="9.5" height="9.5" fill="#dfe1e1"/><rect x="75" y="17" width="9.5" height="9.5" fill="#dfe1e1"/><rect x="86" y="17" width="9.5" height="9.5" fill="#dfe1e1"/><rect x="97" y="17" width="9.5" height="9.5" fill="#dfe1e1"/><rect x="108" y="17" width="9.5" height="9.5" fill="#dfe1e1"/><rect x="119" y="17" width="9.5" height="9.5" fill="#dfe1e1"/><rect x="130" y="17" width="9.5" height="9.5" fill="#dfe1e1"/><rect x="9" y="28" width="9.5" height="9.5" fill="var(--accent)"/><rect x="20" y="28" width="9.5" height="9.5" fill="var(--accent)"/><rect x="31" y="28" width="9.5" height="9.5" fill="var(--accent)"/><rect x="42" y="28" width="9.5" height="9.5" fill="var(--accent)"/><rect x="53" y="28" width="9.5" height="9.5" fill="var(--accent)"/><rect x="64" y="28" width="9.5" height="9.5" fill="var(--accent)"/><rect x="75" y="28" width="9.5" height="9.5" fill="var(--accent)"/><rect x="86" y="28" width="9.5" height="9.5" fill="var(--accent)"/><rect x="97" y="28" width="9.5" height="9.5" fill="var(--accent)"/><rect x="108" y="28" width="9.5" height="9.5" fill="var(--accent)"/><rect x="119" y="28" width="9.5" height="9.5" fill="var(--accent)"/><rect x="130" y="28" width="9.5" height="9.5" fill="var(--accent)"/><rect x="9" y="39" width="9.5" height="9.5" fill="var(--accent)"/><rect x="20" y="39" width="9.5" height="9.5" fill="var(--accent)"/><rect x="31" y="39" width="9.5" height="9.5" fill="var(--accent)"/><rect x="42" y="39" width="9.5" height="9.5" fill="var(--accent)"/><rect x="53" y="39" width="9.5" height="9.5" fill="var(--accent)"/><rect x="64" y="39" width="9.5" height="9.5" fill="#dfe1e1"/><rect x="75" y="39" width="9.5" height="9.5" fill="#dfe1e1"/><rect x="86" y="39" width="9.5" height="9.5" fill="#dfe1e1"/><rect x="97" y="39" width="9.5" height="9.5" fill="#dfe1e1"/><rect x="108" y="39" width="9.5" height="9.5" fill="#dfe1e1"/><rect x="119" y="39" width="9.5" height="9.5" fill="#dfe1e1"/><rect x="130" y="39" width="9.5" height="9.5" fill="#dfe1e1"/><rect x="9" y="50" width="9.5" height="9.5" fill="var(--ink)"/><rect x="20" y="50" width="9.5" height="9.5" fill="var(--ink)"/><rect x="31" y="50" width="9.5" height="9.5" fill="var(--ink)"/><rect x="42" y="50" width="9.5" height="9.5" fill="var(--ink)"/><rect x="53" y="50" width="9.5" height="9.5" fill="var(--ink)"/><rect x="64" y="50" width="9.5" height="9.5" fill="var(--ink)"/><rect x="75" y="50" width="9.5" height="9.5" fill="var(--ink)"/><rect x="86" y="50" width="9.5" height="9.5" fill="var(--ink)"/><rect x="97" y="50" width="9.5" height="9.5" fill="var(--ink)"/><rect x="108" y="50" width="9.5" height="9.5" fill="var(--ink)"/><rect x="119" y="50" width="9.5" height="9.5" fill="var(--ink)"/><rect x="130" y="50" width="9.5" height="9.5" fill="var(--ink)"/><rect x="9" y="61" width="9.5" height="9.5" fill="var(--ink)"/><rect x="20" y="61" width="9.5" height="9.5" fill="var(--ink)"/><rect x="31" y="61" width="9.5" height="9.5" fill="var(--ink)"/><rect x="42" y="61" width="9.5" height="9.5" fill="var(--ink)"/><rect x="53" y="61" width="9.5" height="9.5" fill="var(--ink)"/><rect x="64" y="61" width="9.5" height="9.5" fill="#dfe1e1"/><rect x="75" y="61" width="9.5" height="9.5" fill="#dfe1e1"/><rect x="86" y="61" width="9.5" height="9.5" fill="#dfe1e1"/><rect x="97" y="61" width="9.5" height="9.5" fill="#dfe1e1"/><rect x="108" y="61" width="9.5" height="9.5" fill="#dfe1e1"/><rect x="119" y="61" width="9.5" height="9.5" fill="#dfe1e1"/><rect x="130" y="61" width="9.5" height="9.5" fill="#dfe1e1"/><rect x="9" y="72" width="9.5" height="9.5" fill="var(--accent)"/><rect x="20" y="72" width="9.5" height="9.5" fill="var(--accent)"/><rect x="31" y="72" width="9.5" height="9.5" fill="var(--accent)"/><rect x="42" y="72" width="9.5" height="9.5" fill="var(--accent)"/><rect x="53" y="72" width="9.5" height="9.5" fill="var(--accent)"/><rect x="64" y="72" width="9.5" height="9.5" fill="var(--accent)"/><rect x="75" y="72" width="9.5" height="9.5" fill="var(--accent)"/><rect x="86" y="72" width="9.5" height="9.5" fill="var(--accent)"/><rect x="97" y="72" width="9.5" height="9.5" fill="var(--accent)"/><rect x="108" y="72" width="9.5" height="9.5" fill="var(--accent)"/><rect x="119" y="72" width="9.5" height="9.5" fill="var(--accent)"/><rect x="130" y="72" width="9.5" height="9.5" fill="var(--accent)"/><rect x="9" y="83" width="9.5" height="9.5" fill="var(--accent)"/><rect x="20" y="83" width="9.5" height="9.5" fill="var(--accent)"/><rect x="31" y="83" width="9.5" height="9.5" fill="var(--accent)"/><rect x="42" y="83" width="9.5" height="9.5" fill="var(--accent)"/><rect x="53" y="83" width="9.5" height="9.5" fill="var(--accent)"/><rect x="64" y="83" width="9.5" height="9.5" fill="#dfe1e1"/><rect x="75" y="83" width="9.5" height="9.5" fill="#dfe1e1"/><rect x="86" y="83" width="9.5" height="9.5" fill="#dfe1e1"/><rect x="97" y="83" width="9.5" height="9.5" fill="#dfe1e1"/><rect x="108" y="83" width="9.5" height="9.5" fill="#dfe1e1"/><rect x="119" y="83" width="9.5" height="9.5" fill="#dfe1e1"/><rect x="130" y="83" width="9.5" height="9.5" fill="#dfe1e1"/></svg><span>Sharpening images in parallel</span></a>
+    <a class="tile" href="#srcnn"><svg viewBox="0 0 150 100" aria-hidden="true"><path fill="var(--done-a)" d="M6.5 7h17v17h-17zM26.5 7h17v17h-17zM46.5 7h17v17h-17zM66.5 7h17v17h-17zM6.5 53h17v17h-17zM26.5 53h17v17h-17zM46.5 53h17v17h-17zM66.5 53h17v17h-17z"/><path fill="var(--done-b)" d="M6.5 30h17v17h-17zM26.5 30h17v17h-17zM46.5 30h17v17h-17zM66.5 30h17v17h-17zM6.5 76h17v17h-17zM26.5 76h17v17h-17zM46.5 76h17v17h-17zM66.5 76h17v17h-17z"/><path fill="var(--accent)" d="M86.5 7h17v17h-17zM86.5 30h17v17h-17zM86.5 53h17v17h-17zM86.5 76h17v17h-17z"/><path fill="#f1f3f3" d="M106.5 7h17v17h-17zM126.5 7h17v17h-17zM106.5 30h17v17h-17zM126.5 30h17v17h-17zM106.5 53h17v17h-17zM126.5 53h17v17h-17zM106.5 76h17v17h-17zM126.5 76h17v17h-17z"/></svg><span>Sharpening images in parallel</span></a>
   </nav>
   <article class="sheet" id="speculative-decoding">
     <header>
       <h3>Speeding up reasoning models with speculative decoding</h3>
-      <p class="meta">August 2026 to present</p>
+      <p class="meta">Undergraduate research, August 2026 to present</p>
+      <p class="say">Large reasoning models write a lot before they answer, one word at a time. If a small model guesses the next words well, the large one only has to check them, which it can do all at once. I’m working on making those guesses more accurate.</p>
     </header>
     <div class="demo" data-demo="draft"></div>
-    <div class="text">
-      <p class="say">Reasoning models write a lot before they answer, and a large model does it one word at a time. If a small model guesses the next words well, the large model only has to check them. I’m working on making those guesses more accurate.</p>
-    </div>
   </article>
   <article class="sheet" id="ezpc" hidden>
     <header>
       <h3>Do a bird classifier’s explanations match the photo?</h3>
       <p class="meta">Team of three, October to December 2026</p>
+      <p class="say">EZPC, a method published by another group, explains a classifier’s answer with a list of reasons. We checked those reasons against labels that describe the bird in each photo. The reasons matched other photos of the same species nearly as often as the photo itself, so they may say more about the species than about the individual bird. I ran five of our nine experiments, including this one.</p>
     </header>
     <div class="demo" data-demo="phrases"></div>
     <div class="text">
-      <p class="say">EZPC names a bird’s species and lists its reasons. We checked those reasons against the labels of each photo. They fit other photos of the same species nearly as well, so they may say more about the species than about the bird in the picture. I ran five of our nine experiments, including this one.</p>
       <p class="go"><a href="ezpc/">More about the study</a><a href="https://github.com/parameter-space/ezpc-experiments">Code</a></p>
     </div>
   </article>
@@ -82,14 +82,14 @@
     <header>
       <h3>Finding the object when a Vision Transformer looks at the background</h3>
       <p class="meta">Team of three, April to June 2026</p>
+      <p class="say">A Vision Transformer cuts a photo into small patches, and patches of empty background sometimes stand out more than the object. An earlier method finds the object by smoothing each patch’s values with an FFT. I noticed that its score changes with the order of those values, although the order has no meaning. I proposed TASC, which ignores the order and avoids patches where a few values are very large. With a pretrained model, its top patch was on the object more often.</p>
     </header>
     <div class="demo">
-      <div class="trio" aria-hidden="true"><span>Photo</span><span>FFT, the earlier method</span><span>TASC</span></div>
+      <div class="trio" aria-hidden="true"><span>Photo</span><span>FFT<i>, the earlier method</i></span><span>TASC</span></div>
       <img src="assets/tasc-picks.jpg" alt="A running dog and a cat. FFT mostly picks patches in the grass and the carpet. TASC picks patches on the animals." width="1011" height="649">
-      <p class="note">Each small box is a patch the method picked, with its score. FFT mostly picks the background here, and TASC picks the animal.</p>
+      <p class="note">Each small box is a patch the method picked. Brighter areas scored higher. FFT mostly picks the background here, and TASC picks the animal.</p>
     </div>
     <div class="text">
-      <p class="say">An earlier method finds the object by running an FFT across the model’s channels. I noticed that its score changes with the order of the channels, even though that order means nothing. I proposed TASC, which does not depend on it.</p>
       <p class="go"><a href="tasc/">More about TASC</a><a href="https://github.com/parameter-space/Vision-Transformer-High-Norm-Artifact-Mitigation">Code</a></p>
     </div>
   </article>
@@ -97,10 +97,10 @@
     <header>
       <h3>Mapping an office and driving through it with TurtleBot3</h3>
       <p class="meta">Team of five, November to December 2026</p>
+      <p class="say">We mapped an office with a TurtleBot3, a small wheeled robot with a laser scanner (LiDAR), and had it drive itself with ROS. The first map came out wrong, and we found that the LiDAR was mounted backwards. With that fixed, the robot reached all 11 goals in its final run. My part was the mapping, the navigation, and finding the LiDAR problem.</p>
     </header>
     <div class="demo" data-demo="robot"></div>
     <div class="text">
-      <p class="say">We built a map with a LiDAR and had the robot drive itself with ROS. The first map came out wrong, and we traced it to a LiDAR mounted backwards. With that fixed, the robot reached all 11 goals in its final run. I worked on the mapping, the driving and finding the LiDAR problem.</p>
       <p class="go"><a href="turtlebot3/">How we found the problem</a></p>
     </div>
   </article>
@@ -108,33 +108,31 @@
     <header>
       <h3>Detecting deepfake faces</h3>
       <p class="meta">Team lead, team of four, October to November 2025</p>
+      <p class="say">I chose XceptionNet for a deepfake detection competition and automated its training. At first our model could tell real faces from synthetic ones in its training datasets, but not in one it had never seen. So we trained it further with more than 4,000 synthetic faces from recent image generators, mixed with older data so that it would not forget what it had learned. With that and a lower decision threshold, our team reached a Macro F1 of 0.67 in the competition, where 1 is perfect.</p>
     </header>
     <div class="demo" data-demo="outputs"></div>
     <div class="text">
-      <p class="say">I chose XceptionNet for a deepfake competition and automated its training. It could tell real from synthetic on the datasets it knew, but not on a new one. So we kept training on over 4,000 synthetic faces from recent image generators. Our team reached a Macro F1 of 0.67.</p>
       <p class="go"><a href="deepfake/">What we changed</a><a href="https://github.com/parameter-space/DeepfakeDetection">Code</a></p>
     </div>
   </article>
   <article class="sheet" id="panorama" hidden>
     <header>
       <h3>Stitching a panorama with NumPy</h3>
-      <p class="meta">December 2025</p>
+      <p class="meta">Individual project, December 2025</p>
+      <p class="say">I joined ten sample photos into one panorama with my own NumPy code, using OpenCV only to read and save the images. I lined the photos up outward from the middle one to keep errors from adding up, and limited how far each one could stretch.</p>
     </header>
     <div class="demo" data-demo="panorama"></div>
     <div class="text">
-      <p class="say">I joined ten sample photos into one panorama without OpenCV’s transformation functions. Working outward from the middle photo kept the two ends from stretching too far.</p>
       <p class="go"><a href="panorama/">How it works</a><a href="https://github.com/parameter-space/ImageStitching">Code</a></p>
     </div>
   </article>
   <article class="sheet" id="srcnn" hidden>
     <header>
       <h3>Sharpening images in parallel on a CPU</h3>
-      <p class="meta">December 2025</p>
+      <p class="meta">Individual project, December 2025</p>
+      <p class="say">SRCNN is a small super-resolution network, which makes low-resolution images sharper. I parallelized its C++ inference code with OpenMP so that several CPU threads work on one image at the same time. The convolution is split by output position and channel, and the ReLU by element.</p>
     </header>
     <div class="demo" data-demo="threads"></div>
-    <div class="text">
-      <p class="say">SRCNN is a small network that sharpens low-resolution images. I parallelized its C++ inference code with OpenMP, splitting the convolution by output position and channel and the ReLU by element.</p>
-    </div>
   </article>
 </section>
 
@@ -142,7 +140,7 @@
   <h2>Background</h2>
   <ul class="facts">
     <li><img src="assets/logo-khu.png" alt="" width="168" height="135"><div><b>Kyung Hee University</b><time>March 2022 to present, expected graduation February 2028</time><p>Undergraduate studies in Artificial Intelligence</p></div></li>
-    <li><img src="assets/logo-army.png" alt="" width="140" height="165"><div><b>Army AI Idea Competition</b><time>July to August 2024</time><p>During military service, I proposed an idea for goggles that show where a soldier is injured and what first aid to give, and presented it at the finals.</p></div></li>
+    <li><img src="assets/logo-army.png" alt="" width="140" height="165"><div><b>Army AI Idea Competition</b><time>July to August 2024</time><p>During my military service, I proposed goggles that would show where a soldier is injured and what first aid to give, and presented the idea at the finals.</p></div></li>
   </ul>
 </section>
 </main>

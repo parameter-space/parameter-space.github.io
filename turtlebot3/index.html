@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mapping an office and driving through it with TurtleBot3 | Tae Joo Lee</title>
-  <meta name="description" content="How a backwards LiDAR broke our map, and how the robot reached all 11 goals after we fixed it.">
+  <meta name="description" content="We mapped an office with a TurtleBot3, found that its LiDAR was mounted backwards, and had the robot drive itself to all 11 goals.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tae Joo Lee">
   <meta property="og:title" content="Mapping an office and driving through it with TurtleBot3">
-  <meta property="og:description" content="How a backwards LiDAR broke our map, and how the robot reached all 11 goals after we fixed it.">
+  <meta property="og:description" content="We mapped an office with a TurtleBot3, found that its LiDAR was mounted backwards, and had the robot drive itself to all 11 goals.">
   <meta property="og:url" content="https://parameter-space.github.io/turtlebot3/">
   <meta property="og:image" content="https://parameter-space.github.io/assets/card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Tae Joo Lee. I work on making AI models faster and easier to understand.">
+  <meta property="og:image:alt" content="Tae Joo Lee. I study what AI models look at and how they can run faster.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://parameter-space.github.io/turtlebot3/">
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
@@ -31,20 +31,20 @@
 <div class="paper">
   <div class="phead">
     <h1>Mapping an office and driving through it with TurtleBot3</h1>
-    <p class="meta">Team of five, November to December 2026. I worked on the mapping, the navigation, the LiDAR problem and the replay.</p>
+    <p class="meta">Team of five, November to December 2026. My part was the mapping, the navigation, finding the LiDAR problem, and rebuilding the map from recorded data.</p>
   </div>
   <div class="stage"><div class="demo" data-demo="robot"></div></div>
   <article class="prose">
     <p>We drove a TurtleBot3 around an office to build a map from its LiDAR, then let it drive on its own. In the first map the walls came out thick and some appeared twice. When the robot drove with that map, its estimated position suddenly jumped.</p>
-    <p>To find out why, we compared the wheel record with the distance the LiDAR measured straight ahead. When the robot drives forward, that distance should shrink. In 227 of 264 forward moves it grew. The LiDAR was mounted 180 degrees the wrong way. After we corrected the direction and mapped the office again, the distance shrank in 415 of 444 forward moves.</p>
+    <p>To find out why, we compared the movement recorded by the wheels with the distance the LiDAR measured straight ahead. When the robot drives forward, that distance should shrink. In 227 of 264 forward moves it grew. The LiDAR was mounted backwards, turned by 180 degrees. After we mounted it the right way and mapped the office again, the distance shrank in 415 of 444 forward moves.</p>
     <h2>Driving on its own</h2>
-    <p>With the new map we gave the robot one goal at a time in RViz. It worked out its position, planned a path and steered around obstacles with the ROS navigation stack. In the final run it reached all 11 goals, each to within 5 cm.</p>
+    <p>With the new map we gave the robot one goal at a time in RViz. It worked out its position, planned a path, and steered around obstacles with the ROS navigation stack. In the final run it reached all 11 goals. A goal counted as reached when the robot’s own estimate put it within 5 cm of the target and within about 10 degrees of the target direction.</p>
     <figure>
-      <div class="two"><img src="../assets/rviz-1.jpg" alt="A goal arrow placed on the map" width="393" height="322" loading="lazy"><img src="../assets/rviz-2.jpg" alt="The planned path to the goal" width="393" height="322" loading="lazy"><img src="../assets/rviz-3.jpg" alt="The robot driving along the path" width="393" height="322" loading="lazy"><img src="../assets/rviz-4.jpg" alt="The robot at the goal" width="393" height="322" loading="lazy"></div>
+      <div class="two"><img src="../assets/rviz-1.jpg" alt="A goal arrow placed on the map" width="393" height="296" loading="lazy"><img src="../assets/rviz-2.jpg" alt="The planned path to the goal" width="393" height="296" loading="lazy"><img src="../assets/rviz-3.jpg" alt="The robot driving along the path" width="393" height="296" loading="lazy"><img src="../assets/rviz-4.jpg" alt="The robot at the goal" width="393" height="296" loading="lazy"></div>
       <figcaption>One goal in RViz: setting it, planning the path, driving, and arriving.</figcaption>
     </figure>
     <h2>Rebuilding the map without the robot</h2>
-    <p>We also rebuilt the map twice from the recorded sensor data alone. The walls agreed with the original to within one cell for 90.7% and 93.8% of the wall cells. That shows the map can be reproduced. We did not have a floor plan to check it against.</p>
+    <p>We also rebuilt the map twice from the recorded sensor data alone. In these two rebuilds, 90.7% and 93.8% of the wall cells matched the original map to within one cell. That shows the map can be reproduced, but not how accurate it is, because we did not check it against a floor plan.</p>
   </article>
 </div>
 </div>
